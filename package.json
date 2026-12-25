@@ -1,0 +1,82 @@
+{
+  "name": "database-bangsal-timur",
+  "version": "1.0.0",
+  "description": "Aplikasi Database Bangsal Timur - Web & Desktop (SQLite / MySQL)",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev:server": "node server/index.js",
+    "dev:client": "vite --mode local",
+    "dev": "concurrently -k -n SERVER,WEB -c blue,green \"npm run dev:server\" \"npm run dev:client\"",
+    "build": "vite build --mode desktop",
+    "start": "node server/index.js",
+    "cf:build": "cf build",
+    "cf:preview": "cf build && vite preview",
+    "deploy": "cf deploy",
+    "electron:dev": "concurrently -k -n WEB,ELECTRON -c green,cyan \"npm run dev:client\" \"electron .\"",
+    "electron:start": "npm run build && electron .",
+    "electron:build": "npm run build && node electron/bundle-main.js && electron-builder --win",
+    "test:server": "node --test tests/server/*.test.js",
+    "test:client": "vitest run",
+    "test": "npm run test:server && npm run test:client"
+  },
+  "build": {
+    "appId": "com.bangsaltimur.database",
+    "productName": "Database Bangsal Timur",
+    "asarUnpack": [
+      "node_modules/sql.js/dist/*"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "electron/preload.js",
+      "package.json",
+      "!server/data/**/*"
+    ],
+    "extraMetadata": {
+      "main": "dist-electron/main.cjs"
+    },
+    "win": {
+      "signAndEditExecutable": false,
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "exceljs": "^4.4.0",
+    "express": "^4.21.2",
+    "lucide-react": "^0.475.0",
+    "multer": "^2.5.0",
+    "mysql2": "^3.12.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "sql.js": "^1.12.0"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.2.3",
+    "@tailwindcss/vite": "^4.0.9",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@vitejs/plugin-react": "^4.3.4",
+    "cf": "^1.4.0",
+    "concurrently": "^9.1.2",
+    "electron": "^34.2.0",
+    "electron-builder": "^25.1.8",
+    "jsdom": "^31.3.0",
+    "tailwindcss": "^4.0.9",
+    "vite": "^7.3.1",
+    "vitest": "^5.1.2"
+  }
+}

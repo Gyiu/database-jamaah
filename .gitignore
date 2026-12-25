@@ -1,0 +1,14 @@
+node_modules/
+dist/
+dist-electron/
+release/
+data/
+.env
+.env.*
+!.env.example
+.dev.vars*
+.cloudflare/
+.wrangler/
+*.db
+*.db-tmp
+*.log
