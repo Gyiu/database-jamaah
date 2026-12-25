@@ -19,6 +19,7 @@ export default defineConfig({
     },
     env: {
       DB: bindings.d1({
+        id: '510d7e5f-a6d0-4a98-8fcb-d44debde4a43',
         name: 'database-bangsal-timur-db',
       }),
     },
